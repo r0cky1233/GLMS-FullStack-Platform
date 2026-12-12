@@ -1,4 +1,6 @@
-# PROG7311 Part 3 - ST10448759
+# GLMS Full-Stack Platform
+
+A decoupled full-stack application for managing clients, contracts, and service requests, built with **ASP.NET Core Web API**, **ASP.NET Core MVC**, **Entity Framework**, **Docker**, and automated integration tests.
 
 ## Solution Structure
 
