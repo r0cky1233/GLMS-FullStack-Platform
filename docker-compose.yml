@@ -1,0 +1,37 @@
+version: '3.4'
+
+services:
+  glms-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrongPassword123!
+    ports:
+      - "1433:1433"
+
+  glms-api:
+    image: glmsapi
+    build:
+      context: ./GlmsApi
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=glms-db;Database=GlmsDb;User Id=sa;Password=YourStrongPassword123!;Encrypt=False;TrustServerCertificate=True;
+      - Jwt__Key=YourSuperSecretJwtEncryptionKey1234567890!
+      - Jwt__Issuer=GlmsApi
+      - Jwt__Audience=GlmsFrontend
+    ports:
+      - "5000:8080"
+    depends_on:
+      - glms-db
+
+  glms-frontend:
+    image: glmsfrontend
+    build:
+      context: ./ST10448759PROG3AP2
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      - ApiSettings__BaseUrl=http://glms-api:8080/
+    depends_on:
+      - glms-api

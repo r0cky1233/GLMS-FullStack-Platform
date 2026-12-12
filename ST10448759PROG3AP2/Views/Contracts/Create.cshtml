@@ -1,0 +1,50 @@
+@model ST10448759PROG3AP2.Models.Contract
+
+@{
+    ViewData["Title"] = "Create New Contract";
+    var clients = ViewBag.Clients as List<ST10448759PROG3AP2.Models.Client> ?? new List<ST10448759PROG3AP2.Models.Client>();
+}
+
+<h2 class="mb-4">Create New Contract</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="ClientId" class="form-label"></label>
+                <select asp-for="ClientId" class="form-select">
+                    <option value="">-- Select Client --</option>
+                    @foreach (var client in clients)
+                    {
+                        <option value="@client.ClientId">@client.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="ClientId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-select">
+                    <option value="Active">Active</option>
+                    <option value="On Hold">On Hold</option>
+                    <option value="Expired">Expired</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EndDate" class="form-label"></label>
+                <input asp-for="EndDate" type="date" class="form-control" />
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-dark">Create Contract</button>
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

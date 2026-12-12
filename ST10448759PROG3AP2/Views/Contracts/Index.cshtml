@@ -1,0 +1,68 @@
+@model List<ST10448759PROG3AP2.Models.Contract>
+
+@{
+    ViewData["Title"] = "Contracts";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Contracts</h2>
+    <a asp-action="Create" class="btn btn-dark">Create New Contract</a>
+</div>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary @(ViewBag.CurrentFilter == null ? "active" : "")">All</a>
+    <a asp-action="Index" asp-route-statusFilter="Active" class="btn btn-sm btn-outline-success @(ViewBag.CurrentFilter == "Active" ? "active" : "")">Active</a>
+    <a asp-action="Index" asp-route-statusFilter="Expired" class="btn btn-sm btn-outline-danger @(ViewBag.CurrentFilter == "Expired" ? "active" : "")">Expired</a>
+    <a asp-action="Index" asp-route-statusFilter="On Hold" class="btn btn-sm btn-outline-warning @(ViewBag.CurrentFilter == "On Hold" ? "active" : "")">On Hold</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No contracts found.</div>
+}
+else
+{
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Client</th>
+                <th>Status</th>
+                <th>End Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var contract in Model)
+            {
+                <tr>
+                    <td>@(contract.Client?.Name ?? $"Client {contract.ClientId}")</td>
+                    <td>
+                        @{
+                            var badgeClass = contract.Status switch
+                            {
+                                "Active" => "badge bg-success",
+                                "Expired" => "badge bg-danger",
+                                "On Hold" => "badge bg-warning text-dark",
+                                _ => "badge bg-secondary"
+                            };
+                        }
+                        <span class="@badgeClass">@contract.Status</span>
+                    </td>
+                    <td>@contract.EndDate.ToString("yyyy/MM/dd")</td>
+                    <td>
+                        <form asp-action="UpdateStatus" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@contract.ContractId" />
+                            <input type="hidden" name="status" value="Active" />
+                            <button type="submit" class="btn btn-sm btn-success me-1">Approve</button>
+                        </form>
+                        <form asp-action="UpdateStatus" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@contract.ContractId" />
+                            <input type="hidden" name="status" value="Expired" />
+                            <button type="submit" class="btn btn-sm btn-danger">Decline</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

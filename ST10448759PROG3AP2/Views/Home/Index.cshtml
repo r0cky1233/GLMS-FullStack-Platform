@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="row mb-4">
+    <div class="col">
+        <h2>Dashboard</h2>
+        <p class="text-muted">Welcome to the Government Lease Management System</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Clients</h5>
+                <p class="card-text text-muted">Manage registered clients in the system.</p>
+                <a asp-controller="Clients" asp-action="Index" class="btn btn-outline-dark btn-sm">View Clients</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Contracts</h5>
+                <p class="card-text text-muted">View and manage client contracts and their statuses.</p>
+                <a asp-controller="Contracts" asp-action="Index" class="btn btn-outline-dark btn-sm">View Contracts</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Service Requests</h5>
+                <p class="card-text text-muted">Track and create service requests linked to active contracts.</p>
+                <a asp-controller="ServiceRequests" asp-action="Index" class="btn btn-outline-dark btn-sm">View Requests</a>
+            </div>
+        </div>
+    </div>
+</div>

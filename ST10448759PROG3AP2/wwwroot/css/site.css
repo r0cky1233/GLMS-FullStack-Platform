@@ -1,0 +1,22 @@
+/* Basic overrides for the GLMS app */
+
+body {
+    font-size: 0.95rem;
+}
+
+.navbar-brand {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.card {
+    border-radius: 0.5rem;
+}
+
+table th {
+    font-weight: 600;
+}
+
+.btn {
+    border-radius: 0.3rem;
+}

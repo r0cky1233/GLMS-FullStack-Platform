@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - ST10448759PROG3AP2</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="card shadow" style="width: 400px;">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">ST10448759PROG3AP2</h4>
+                <small>Government Lease Management System</small>
+            </div>
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4">Sign In</h5>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger py-2">@ViewBag.Error</div>
+                }
+
+                <form method="post" asp-controller="Account" asp-action="Login">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Username</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter username" required autofocus />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter password" required />
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Login</button>
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted py-2">
+                <small>© 2026 - ST10448759PROG3AP2</small>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@model ST10448759PROG3AP2.Models.ServiceRequest
+
+@{
+    ViewData["Title"] = "Service Request Details";
+}
+
+<h2 class="mb-4">Service Request Details</h2>
+
+<div class="card shadow-sm" style="max-width: 550px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Description</dt>
+            <dd class="col-sm-8">@Model.Description</dd>
+
+            <dt class="col-sm-4">Contract ID</dt>
+            <dd class="col-sm-8">@Model.ContractId</dd>
+
+            <dt class="col-sm-4">Status</dt>
+            <dd class="col-sm-8">
+                @{
+                    var badge = Model.Status switch
+                    {
+                        "Completed" => "badge bg-success",
+                        "In Progress" => "badge bg-primary",
+                        "Cancelled" => "badge bg-danger",
+                        _ => "badge bg-secondary"
+                    };
+                }
+                <span class="@badge">@Model.Status</span>
+            </dd>
+
+            <dt class="col-sm-4">Cost (ZAR)</dt>
+            <dd class="col-sm-8">R @Model.Cost.ToString("N2")</dd>
+
+            @if (Model.Contract != null)
+            {
+                <dt class="col-sm-4">Client</dt>
+                <dd class="col-sm-8">@(Model.Contract.Client?.Name ?? "N/A")</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+</div>
